@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marton M. Bernaldez - Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+            /* Ensure Inter is used */
+            font-family: 'Inter', sans-serif; 
+        }
+        
+        /* Define a deeper dark background for better contrast */
+        body {
+            background-color: #0f172a; /* Slate 900 */
+            color: #f3f4f6; 
+        }
+
+        /* Variables for easy access */
+        :root {
+            --color-teal: #22d3ee; 
+            --color-teal-dark: #0e7490;
+            --color-red: #f87171; 
+            --color-blue: #3b82f6;
+        }
+
+        /* Custom Hexagon Clip Path for Hero Image */
+        .hexagon-clip {
+            /* Standard hexagon shape */
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            background-color: #1e293b; /* Darker background */
+            transition: all 0.5s ease-in-out;
+            /* Added a strong glow effect */
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.4), 
+                        0 0 30px rgba(34, 211, 238, 0.3), 
+                        0 0 60px rgba(34, 211, 238, 0.2);
+            border: 3px solid var(--color-teal);
+        }
+
+        .hexagon-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+        
+        .hexagon-clip:hover .hexagon-img {
+              filter: grayscale(0%);
+        }
+        
+        /* Typing animation CSS has been removed */
+
+    </style>
+    <script>
+        // Set Tailwind configuration using the preferred dark colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#0f172a', // Deep navy
+                        'secondary-dark': '#1e293b', // Dark slate for cards
+                        'accent-blue': '#3b82f6', // Bright Blue
+                        'accent-red': '#f87171', // Bright Red
+                        'accent-teal': '#22d3ee', // Bright Teal
+                    },
+                    boxShadow: {
+                        'neon-teal': '0 0 15px #22d3ee70',
+                        'neon-red': '0 0 15px #f8717170',
+                    }
+                }
+            }
+        }
+
+        // JavaScript for mobile menu toggle and scroll effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+
+    <!-- Sticky Header/Navigation -->
+    <header class="sticky top-0 z-50 bg-primary-dark/95 backdrop-blur-sm shadow-2xl shadow-gray-900">
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <a href="#home" class="text-3xl font-extrabold text-accent-teal hover:text-cyan-300 transition duration-300 tracking-wider">
+                M<span class="text-accent-red">.</span>B
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:block">
+                <div class="flex space-x-10">
+                    <a href="#home" class="nav-link text-lg font-medium text-gray-300 hover:text-accent-teal transition duration-300 pb-1 border-b-2 border-transparent hover:border-accent-teal">
+                        Home
+                    </a>
+                    <a href="#about" class="nav-link text-lg font-medium text-gray-300 hover:text-accent-teal transition duration-300 pb-1 border-b-2 border-transparent hover:border-accent-teal">
+                        About Me
+                    </a>
+                    <a href="#contact" class="nav-link text-lg font-medium text-gray-300 hover:text-accent-teal transition duration-300 pb-1 border-b-2 border-transparent hover:border-accent-teal">
+                        Contact
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-button" class="md:hidden p-2 rounded-lg text-accent-teal hover:bg-secondary-dark transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-gray-700/50 bg-primary-dark">
+            <div class="px-5 pt-2 pb-3 space-y-2 flex flex-col items-start">
+                <a href="#home" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-secondary-dark w-full transition">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-secondary-dark w-full transition">About Me</a>
+                <a href="#contact" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-secondary-dark w-full transition">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto">
+
+        <!-- HOME SECTION - Hero -->
+        <section id="home" class="min-h-screen flex items-center pt-20 px-4 md:px-8">
+            <div class="w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center py-16">
+                
+                <!-- Text Content -->
+                <div class="space-y-6 md:space-y-8 text-center md:text-left order-last md:order-first">
+                    
+                    <p class="text-lg font-medium text-accent-red tracking-wider">
+                        HELLO, I'M
+                    </p>
+                    
+                    <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black leading-none text-white">
+                        Marton M. Bernaldez
+                    </h1>
+                    
+                    <div class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-300">
+                        <!-- Removed typing-effect class -->
+                        A <span class="text-accent-teal">Front-end Developer</span>
+                    </div>
+                    
+                    <p class="text-lg text-gray-400 max-w-xl mx-auto md:mx-0 pt-4 border-l-4 border-accent-teal/50 pl-4">
+                        I'm new at coding and still learning, I noticed that coding is fun and makes you stress.
+                    </p>
+                    
+                    <!-- Social Icons -->
+                    <div class="flex space-x-6 pt-6 md:justify-start justify-center">
+                        <a href="https://www.facebook.com/apa.choychoy.5" target="_blank" rel="noopener noreferrer" 
+                            class="w-14 h-14 flex items-center justify-center rounded-full bg-secondary-dark hover:bg-accent-teal text-white transition duration-300 transform hover:scale-110 shadow-lg shadow-teal-900/50 hover:shadow-neon-teal" 
+                            aria-label="Facebook">
+                            <i class="fab fa-facebook-f text-2xl"></i>
+                        </a>
+                        <a href="https://x.com/Marton12345678" target="_blank" rel="noopener noreferrer" 
+                            class="w-14 h-14 flex items-center justify-center rounded-full bg-secondary-dark hover:bg-accent-teal text-white transition duration-300 transform hover:scale-110 shadow-lg shadow-teal-900/50 hover:shadow-neon-teal" 
+                            aria-label="X (Twitter)">
+                            <i class="fab fa-x-twitter text-2xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/martonbernaldez/" target="_blank" rel="noopener noreferrer" 
+                            class="w-14 h-14 flex items-center justify-center rounded-full bg-secondary-dark hover:bg-accent-teal text-white transition duration-300 transform hover:scale-110 shadow-lg shadow-teal-900/50 hover:shadow-neon-teal" 
+                            aria-label="Instagram">
+                            <i class="fab fa-instagram text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image Container -->
+                <div class="flex justify-center md:justify-end order-first md:order-last pt-12 md:pt-0">
+                    <div class="w-80 h-[28rem] sm:w-96 sm:h-[34rem] relative"> 
+                        <div class="hexagon-clip absolute w-full h-full overflow-hidden">
+                            <!-- Placeholder image URL using the correct syntax -->
+                            <img src="Untitled design-Photoroom.png" 
+                                alt="Marton M. Bernaldez Professional Portrait"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x1200/1e293b/FFFFFF?text=Marton';"
+                                class="hexagon-img">
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-extrabold text-white mb-2">
+                    <span class="text-accent-blue">About</span> Me
+                </h2>
+                <p class="text-xl text-gray-400">
+                    A glimpse into my world and personality.
+                </p>
+            </div>
+
+            <div class="bg-secondary-dark p-8 md:p-12 rounded-3xl shadow-2xl border border-gray-700/50">
+                <!-- Changed to grid-cols-1 as the profile photo is removed, making the content span full width -->
+                <div class="grid grid-cols-1 gap-12 items-center">
+                    
+                    <!-- About Text and Skills -->
+                    <div class="space-y-8">
+                        <p class="text-2xl font-semibold text-accent-red">
+                            Quick facts about yours truly.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed text-lg">
+                            Okay, so I'm kinda introverted, but I'm pretty smart, I guess. I'm always thinking about what I want to do after graduation and what kind of person I want to be when I grow up. I try to be productive and get stuff done, and I'm really into things that are, like, mature and thought-provoking. Basically, I'm not into the whole shallow scene, you know? Plus, I read the Bible sometimes and try to keep things peaceful.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed text-lg">
+                            I don't really like going outside much, but I do hit the gym to stay in shape. When I'm chilling at home, I'm usually watching anime or playing video games. It's a good way to relax and get my mind off things, plus some of the stories are actually really cool and make you think. So yeah, that's pretty much me in a nutshell. I'm all about good vibes and keeping it real.
+                        </p>
+
+                        <!-- Skills/Hobbies Tags -->
+                        <div class="pt-4">
+                            <h4 class="text-xl font-bold mb-4 text-accent-blue tracking-wide border-b border-gray-700 pb-2">Skills & Hobbies:</h4>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="px-4 py-2 text-sm bg-accent-blue/10 text-accent-blue rounded-full font-medium border border-accent-blue/50 hover:bg-accent-blue/20 transition duration-200 shadow-lg shadow-blue-900/30">Problem-solving</span>
+                                <span class="px-4 py-2 text-sm bg-accent-blue/10 text-accent-blue rounded-full font-medium border border-accent-blue/50 hover:bg-accent-blue/20 transition duration-200 shadow-lg shadow-blue-900/30">Coding</span>
+                                <span class="px-4 py-2 text-sm bg-accent-blue/10 text-accent-blue rounded-full font-medium border border-accent-blue/50 hover:bg-accent-blue/20 transition duration-200 shadow-lg shadow-blue-900/30">Creativity</span> 
+                                <span class="px-4 py-2 text-sm bg-accent-blue/10 text-accent-blue rounded-full font-medium border border-accent-blue/50 hover:bg-accent-blue/20 transition duration-200 shadow-lg shadow-blue-900/30">Leadership</span>
+                                <span class="px-4 py-2 text-sm bg-accent-blue/10 text-accent-blue rounded-full font-medium border border-accent-blue/50 hover:bg-accent-blue/20 transition duration-200 shadow-lg shadow-blue-900/30">Critical thinking</span>
+                                <span class="px-4 py-2 text-sm bg-accent-blue/10 text-accent-blue rounded-full font-medium border border-accent-blue/50 hover:bg-accent-blue/20 transition duration-200 shadow-lg shadow-blue-900/30">Editing</span> 
+                                <span class="px-4 py-2 text-sm bg-accent-blue/10 text-accent-blue rounded-full font-medium border border-accent-blue/50 hover:bg-accent-blue/20 transition duration-200 shadow-lg shadow-blue-900/30">Musical Instruments</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-extrabold text-white mb-2">
+                    Get <span class="text-accent-red">In Touch</span>
+                </h2>
+                <p class="text-xl text-gray-400">
+                    I'm open for collaboration or just a chat.
+                </p>
+            </div>
+
+            <div class="bg-secondary-dark p-8 md:p-12 rounded-3xl shadow-2xl border border-gray-700/50 max-w-5xl mx-auto">
+                <p class="text-center text-xl font-medium text-gray-300 mb-10 italic border-b border-accent-red/50 pb-4">
+                    "Before you contact this person, make sure to always greet him first with <span class="text-accent-red font-bold">"I love you"</span>"
+                </p>
+
+                <!-- Contact Info Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-6 rounded-2xl bg-primary-dark/70 hover:bg-primary-dark transition duration-300 transform hover:scale-105 shadow-xl border border-gray-700 hover:border-accent-teal/50">
+                        <i class="fas fa-envelope text-5xl text-accent-teal mb-4 shadow-neon-teal"></i>
+                        <h4 class="text-xl font-bold text-white mb-1">Email Address</h4>
+                        <a href="mailto:martonbernaldez@gmail.com" class="text-gray-300 mt-1 break-words hover:text-accent-teal transition duration-300">martonbernaldez@gmail.com</a>
+                    </div>
+                    
+                    <div class="p-6 rounded-2xl bg-primary-dark/70 hover:bg-primary-dark transition duration-300 transform hover:scale-105 shadow-xl border border-gray-700 hover:border-accent-teal/50">
+                        <i class="fas fa-phone-alt text-5xl text-accent-teal mb-4"></i>
+                        <h4 class="text-xl font-bold text-white mb-1">Phone Number</h4>
+                        <a href="tel:+639559549849" class="text-gray-300 mt-1 hover:text-accent-teal transition duration-300">+63 955-954-9849</a>
+                    </div>
+                    
+                    <div class="p-6 rounded-2xl bg-primary-dark/70 hover:bg-primary-dark transition duration-300 transform hover:scale-105 shadow-xl border border-gray-700 hover:border-accent-teal/50">
+                        <i class="fas fa-map-marker-alt text-5xl text-accent-teal mb-4"></i>
+                        <h4 class="text-xl font-bold text-white mb-1">Location</h4>
+                        <p class="text-gray-300 mt-1">Camansi Badas, City of Mati, Davao Oriental</p>
+                    </div>
+                </div>
+                
+                <p class="text-center text-sm text-gray-500 pt-12">
+                    (Note: These are my real information contacts so feel free to save it on your phone :))
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-dark border-t border-gray-700/50 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-gray-400">
+            <p>&copy; 2025 Marton M. Bernaldez. All rights reserved. | Built with HTML & Tailwind CSS.</p>
+        </div>
+    </footer>
+</body>
+</html>
